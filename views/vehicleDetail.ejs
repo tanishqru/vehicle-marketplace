@@ -1,0 +1,76 @@
+<%- include('partials/head', { title: vehicle.year + ' ' + vehicle.make + ' ' + vehicle.model }) %>
+
+<main class="wrap section">
+  <%- include('partials/flash') %>
+  <div class="detail-layout">
+    <div>
+      <div class="detail-hero">
+        <div class="fill" data-fill-id="<%= vehicle.id %>" data-fill-hex="<%= vehicle.color_seed %>"></div>
+      </div>
+
+      <div class="glass detail-panel" style="margin-top:var(--sp-5)">
+        <div class="eyebrow"><%= vehicle.category %> · <%= vehicle.dealer_name || vehicle.seller_name %></div>
+        <h1 style="font-size:var(--fs-h2); margin-top:.4rem"><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h1>
+        <div class="detail-price" style="margin-top:.6rem">₹<%= vehicle.price.toLocaleString('en-IN') %></div>
+        <% if (vehicle.status !== 'active') { %>
+          <div style="margin-top:.6rem"><span class="badge badge-<%= vehicle.status %>"><%= vehicle.status %></span></div>
+        <% } %>
+
+        <div class="spec-grid">
+          <div><span>Km Driven</span><%= vehicle.km_driven.toLocaleString('en-IN') %> km</div>
+          <div><span>Fuel</span><%= vehicle.fuel_type %></div>
+          <div><span>Transmission</span><%= vehicle.transmission %></div>
+          <div><span>Condition</span><%= vehicle.condition %></div>
+          <div><span>Location</span><%= vehicle.location %></div>
+          <div><span>Listed</span><%= new Date(vehicle.created_at).toLocaleDateString('en-IN') %></div>
+        </div>
+
+        <% if (vehicle.description) { %>
+          <p style="margin-top:var(--sp-4); color:var(--ink-soft); font-size:.9rem;"><%= vehicle.description %></p>
+        <% } %>
+
+        <div class="seller-block">
+          Sold by <b><%= vehicle.dealer_name || vehicle.seller_name %></b>
+        </div>
+      </div>
+
+      <% if (currentUser && currentUser.role === 'buyer') { %>
+        <div class="glass form-panel" style="margin-top:var(--sp-5)">
+          <div class="eyebrow">Ask a question</div>
+          <form action="/vehicles/<%= vehicle.id %>/inquire" method="POST" style="margin-top:var(--sp-4)">
+            <div class="field">
+              <textarea name="message" placeholder="Is this still available? Any accident history?" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">Send inquiry</button>
+            </div>
+          </form>
+        </div>
+      <% } %>
+    </div>
+
+    <div>
+      <% if (vehicle.status === 'active' && currentUser && currentUser.role === 'buyer') { %>
+        <div class="glass form-panel" style="margin-bottom:var(--sp-5)">
+          <div class="eyebrow">Ready to buy?</div>
+          <p style="margin-top:.6rem; font-size:.85rem; color:var(--ink-soft)">Pay outright or set up an EMI plan — takes under a minute.</p>
+          <div class="form-actions">
+            <a href="/vehicles/<%= vehicle.id %>/purchase" class="btn btn-primary">Buy this vehicle</a>
+          </div>
+        </div>
+      <% } else if (vehicle.status === 'active' && !currentUser) { %>
+        <div class="glass form-panel" style="margin-bottom:var(--sp-5)">
+          <div class="eyebrow">Ready to buy?</div>
+          <p style="margin-top:.6rem; font-size:.85rem; color:var(--ink-soft)">Log in as a buyer to purchase or ask about this vehicle.</p>
+          <div class="form-actions">
+            <a href="/login" class="btn btn-primary">Log in</a>
+          </div>
+        </div>
+      <% } %>
+
+      <%- include('partials/adCard', { ad, tradeUpSent }) %>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/foot') %>

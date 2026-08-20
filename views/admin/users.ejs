@@ -1,0 +1,28 @@
+<%- include('../partials/head', { title: 'Users' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Admin</div>
+    <h1>All users</h1>
+  </header>
+
+  <div class="glass table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead>
+      <tbody>
+        <% users.forEach(function(u){ %>
+          <tr>
+            <td><%= u.name %></td>
+            <td><%= u.email %></td>
+            <td><%= u.role %></td>
+            <td><% if (u.seller_status) { %><span class="badge badge-<%= u.seller_status %>"><%= u.seller_status %></span><% } else { %>—<% } %></td>
+            <td><%= new Date(u.created_at).toLocaleDateString('en-IN') %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

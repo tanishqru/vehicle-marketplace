@@ -1,0 +1,33 @@
+<%- include('../partials/head', { title: 'Dealer profile' }) %>
+
+<main class="wrap section" style="max-width:640px">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Dealer profile</div>
+    <h1><%= profile.dealer_name %></h1>
+  </header>
+
+  <div class="glass form-panel">
+    <form action="/seller/profile" method="POST">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="dealerName">Dealer / business name</label>
+          <input type="text" id="dealerName" name="dealerName" required value="<%= profile.dealer_name %>" />
+        </div>
+        <div class="field full">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" value="<%= profile.location || '' %>" />
+        </div>
+        <div class="field full">
+          <label for="bio">About</label>
+          <textarea id="bio" name="bio"><%= profile.bio || '' %></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

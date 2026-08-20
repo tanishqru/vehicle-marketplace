@@ -1,0 +1,24 @@
+<%- include('../partials/head', { title: 'Pending approval' }) %>
+
+<main class="wrap section" style="max-width:560px">
+  <%- include('../partials/flash') %>
+  <div class="glass form-panel" style="text-align:center">
+    <div class="eyebrow" style="justify-content:center">Application status</div>
+    <h1 style="font-size:var(--fs-h2); margin-top:.6rem">
+      <% if (currentUser.seller_status === 'rejected') { %>
+        Your application wasn't approved
+      <% } else { %>
+        Your seller account is under review
+      <% } %>
+    </h1>
+    <p style="margin-top:var(--sp-3); color:var(--ink-soft)">
+      <% if (currentUser.seller_status === 'rejected') { %>
+        Reach out to support if you think this is a mistake.
+      <% } else { %>
+        Our team reviews new dealer accounts before you can publish listings. Check back soon.
+      <% } %>
+    </p>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

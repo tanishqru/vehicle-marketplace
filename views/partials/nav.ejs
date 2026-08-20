@@ -1,0 +1,31 @@
+<nav>
+  <div class="navbar glass">
+    <a class="wordmark" href="/">AutoTrade<span class="dot">.</span></a>
+    <div class="navlinks">
+      <a href="/browse" class="<%= currentPath === '/browse' ? 'active' : '' %>">Browse</a>
+      <% if (currentUser && currentUser.role === 'seller') { %>
+        <a href="/seller/dashboard" class="<%= currentPath.startsWith('/seller') ? 'active' : '' %>">Sell a Vehicle</a>
+      <% } else if (!currentUser || currentUser.role === 'buyer') { %>
+        <a href="/register/seller">Sell a Vehicle</a>
+      <% } %>
+      <% if (currentUser && currentUser.role === 'buyer') { %>
+        <a href="/garage" class="<%= currentPath === '/garage' ? 'active' : '' %>">My Garage</a>
+      <% } %>
+      <% if (currentUser && currentUser.role === 'admin') { %>
+        <a href="/admin/dashboard" class="<%= currentPath.startsWith('/admin') ? 'active' : '' %>">Admin</a>
+      <% } %>
+    </div>
+    <div class="nav-actions">
+      <% if (!currentUser) { %>
+        <a href="/login" class="nav-round nav-round--ghost">Log in</a>
+        <a href="/register/buyer" class="nav-round nav-round--accent">Sign up</a>
+      <% } else { %>
+        <% const dashHref = currentUser.role === 'admin' ? '/admin/dashboard' : currentUser.role === 'seller' ? '/seller/dashboard' : '/garage'; %>
+        <a href="<%= dashHref %>" class="nav-round"><%= currentUser.role === 'buyer' ? 'My Garage' : 'Dashboard' %></a>
+        <form action="/logout" method="POST" style="display:contents">
+          <button type="submit" class="nav-round nav-round--accent">Log out</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</nav>

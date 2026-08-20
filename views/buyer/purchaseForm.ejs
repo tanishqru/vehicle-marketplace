@@ -1,0 +1,57 @@
+<%- include('../partials/head', { title: 'Buy ' + vehicle.make + ' ' + vehicle.model }) %>
+
+<main class="wrap section" style="max-width:640px">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow"><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></div>
+    <h1>₹<%= vehicle.price.toLocaleString('en-IN') %></h1>
+  </header>
+
+  <div class="glass form-panel">
+    <form action="/vehicles/<%= vehicle.id %>/purchase" method="POST" id="purchaseForm" data-price="<%= vehicle.price %>">
+      <div class="field full">
+        <label>Payment method</label>
+        <div class="radio-row" style="margin-top:.4rem">
+          <label class="radio-card">
+            <input type="radio" name="purchase_type" value="outright" checked />
+            Pay outright
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="purchase_type" value="emi" />
+            EMI financing
+          </label>
+        </div>
+      </div>
+
+      <div id="emiFields" style="display:none; margin-top:var(--sp-4)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="downPaymentPct">Down payment (%)</label>
+            <select id="downPaymentPct" name="down_payment_pct">
+              <option value="10">10%</option>
+              <option value="20" selected>20%</option>
+              <option value="30">30%</option>
+              <option value="50">50%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tenureMonths">Tenure</label>
+            <select id="tenureMonths" name="tenure_months">
+              <option value="12">12 months</option>
+              <option value="24" selected>24 months</option>
+              <option value="36">36 months</option>
+            </select>
+          </div>
+        </div>
+        <p class="field-hint" id="emiPreview" style="margin-top:var(--sp-3); font-size:.85rem; color:var(--ink-soft)"></p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Confirm purchase</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script src="/js/emiCalculator.js"></script>
+<%- include('../partials/foot') %>

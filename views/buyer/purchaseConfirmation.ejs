@@ -1,0 +1,22 @@
+<%- include('../partials/head', { title: 'Purchase confirmed' }) %>
+
+<main class="wrap section" style="max-width:560px">
+  <div class="glass form-panel" style="text-align:center">
+    <div class="eyebrow" style="justify-content:center">Purchase confirmed</div>
+    <h1 style="font-size:var(--fs-h2); margin-top:.6rem">You own the <%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h1>
+    <% if (purchase.purchase_type === 'emi') { %>
+      <p style="margin-top:var(--sp-3); color:var(--ink-soft)">
+        Down payment ₹<%= purchase.down_payment.toLocaleString('en-IN') %> · EMI ₹<%= purchase.monthly_emi.toLocaleString('en-IN') %>/mo
+        for <%= purchase.tenure_months %> months.
+      </p>
+    <% } else { %>
+      <p style="margin-top:var(--sp-3); color:var(--ink-soft)">Paid in full — ₹<%= purchase.price_at_purchase.toLocaleString('en-IN') %>.</p>
+    <% } %>
+    <div class="form-actions" style="justify-content:center">
+      <a href="/garage" class="btn btn-primary">Go to My Garage</a>
+      <a href="/browse" class="btn">Keep browsing</a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

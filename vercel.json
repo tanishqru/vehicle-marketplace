@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!css/|js/|fonts/|favicon).*)", "destination": "/api/index" }
+  ]
+}

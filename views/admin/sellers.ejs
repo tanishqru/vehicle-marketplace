@@ -1,0 +1,39 @@
+<%- include('../partials/head', { title: 'Seller approvals' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Admin</div>
+    <h1>Seller approvals</h1>
+  </header>
+
+  <div class="glass table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Applied</th><th></th></tr></thead>
+      <tbody>
+        <% sellers.forEach(function(s){ %>
+          <tr>
+            <td><%= s.name %></td>
+            <td><%= s.email %></td>
+            <td><span class="badge badge-<%= s.seller_status %>"><%= s.seller_status %></span></td>
+            <td><%= new Date(s.created_at).toLocaleDateString('en-IN') %></td>
+            <td>
+              <% if (s.seller_status === 'pending') { %>
+                <div style="display:flex; gap:.4rem">
+                  <form action="/admin/sellers/<%= s.id %>/approve" method="POST">
+                    <button type="submit" class="btn btn-sm btn-primary">Approve</button>
+                  </form>
+                  <form action="/admin/sellers/<%= s.id %>/reject" method="POST">
+                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                  </form>
+                </div>
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

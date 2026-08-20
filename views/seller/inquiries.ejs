@@ -1,0 +1,31 @@
+<%- include('../partials/head', { title: 'Inquiries' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Inbox</div>
+    <h1>Buyer inquiries</h1>
+  </header>
+
+  <% if (inquiries.length) { %>
+    <div class="glass table-wrap">
+      <table>
+        <thead><tr><th>Vehicle</th><th>Buyer</th><th>Message</th><th>Received</th></tr></thead>
+        <tbody>
+          <% inquiries.forEach(function(i){ %>
+            <tr>
+              <td><a href="/vehicles/<%= i.vehicle_id %>" style="text-decoration:none; color:var(--accent); font-weight:600"><%= i.year %> <%= i.make %> <%= i.model %></a></td>
+              <td><%= i.buyer_name %><br /><span style="color:var(--ink-faint); font-size:.75rem"><%= i.buyer_email %></span></td>
+              <td style="white-space:normal; max-width:320px"><%= i.message %></td>
+              <td><%= new Date(i.created_at).toLocaleDateString('en-IN') %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="glass empty-state"><p>No inquiries yet.</p></div>
+  <% } %>
+</main>
+
+<%- include('../partials/foot') %>

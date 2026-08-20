@@ -1,0 +1,31 @@
+<%- include('../partials/head', { title: 'Admin Dashboard' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Admin</div>
+    <h1>Overview</h1>
+  </header>
+
+  <div class="stat-grid" style="margin-bottom:var(--sp-6)">
+    <div class="glass stat-tile"><div class="stat-label">Total users</div><div class="stat-value"><%= stats.totalUsers %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Buyers</div><div class="stat-value"><%= stats.buyers %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Sellers</div><div class="stat-value"><%= stats.sellers %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Pending sellers</div><div class="stat-value"><%= stats.pendingSellers %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Active listings</div><div class="stat-value"><%= stats.activeListings %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Sold listings</div><div class="stat-value"><%= stats.soldListings %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Total sales</div><div class="stat-value"><%= stats.totalSales %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Active EMIs</div><div class="stat-value"><%= stats.activeEmi %></div></div>
+    <div class="glass stat-tile"><div class="stat-label">Trade-up leads</div><div class="stat-value"><%= stats.upgradeLeads %></div></div>
+  </div>
+
+  <div class="form-actions">
+    <a href="/admin/sellers" class="btn btn-primary">Seller approvals<% if (stats.pendingSellers) { %> (<%= stats.pendingSellers %>)<% } %></a>
+    <a href="/admin/users" class="btn">Users</a>
+    <a href="/admin/listings" class="btn">Listings</a>
+    <a href="/admin/transactions" class="btn">Transactions</a>
+    <a href="/admin/upgrade-leads" class="btn">Trade-up leads</a>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

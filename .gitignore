@@ -1,0 +1,17 @@
+node_modules/
+
+# secrets / local env
+.env
+.env.local
+!.env.example
+
+# Vercel / Firebase local state
+.vercel
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+# leftover from the original SQLite prototype, harmless if regenerated
+db/data.sqlite
+db/data.sqlite-*

@@ -1,0 +1,35 @@
+<%- include('../partials/head', { title: 'Trade-up leads' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Admin · Ad Pipeline</div>
+    <h1>Trade-up leads</h1>
+    <p>Every row here is a buyer who saw a personalized trade-up offer on a vehicle page and clicked "I'm interested" — proof the targeting pipeline ran end-to-end.</p>
+  </header>
+
+  <% if (leads.length) { %>
+    <div class="glass table-wrap">
+      <table>
+        <thead><tr><th>Buyer</th><th>Owned</th><th>Viewed</th><th>Trade-in credit</th><th>New EMI</th><th>New tenure</th><th>Captured</th></tr></thead>
+        <tbody>
+          <% leads.forEach(function(l){ %>
+            <tr>
+              <td><%= l.buyer_name %><br /><span style="color:var(--ink-faint); font-size:.75rem"><%= l.buyer_email %></span></td>
+              <td><%= l.owned_year %> <%= l.owned_make %> <%= l.owned_model %></td>
+              <td><%= l.viewed_year %> <%= l.viewed_make %> <%= l.viewed_model %> (₹<%= l.viewed_price.toLocaleString('en-IN') %>)</td>
+              <td>₹<%= l.trade_in_credit.toLocaleString('en-IN') %></td>
+              <td>₹<%= l.new_monthly_emi.toLocaleString('en-IN') %>/mo</td>
+              <td><%= l.new_tenure_months %> mo (+<%= l.extension_months %>)</td>
+              <td><%= new Date(l.created_at).toLocaleString('en-IN') %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="glass empty-state"><p>No trade-up leads captured yet.</p></div>
+  <% } %>
+</main>
+
+<%- include('../partials/foot') %>

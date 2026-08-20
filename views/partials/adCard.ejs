@@ -1,0 +1,54 @@
+<% if (ad.type === 'trade-up') { %>
+  <div class="glass ad-card">
+    <div class="ad-eyebrow">
+      <div class="eyebrow">Sponsored For You</div>
+      <span class="ad-badge">Trade-Up Offer</span>
+    </div>
+    <h4>Step up to this <%= ad.viewedVehicle.make %> <%= ad.viewedVehicle.model %></h4>
+    <p>
+      Trade in your <%= ad.ownedVehicle.year %> <%= ad.ownedVehicle.make %> <%= ad.ownedVehicle.model %>
+      (estimated trade-in credit ₹<%= ad.tradeInCredit.toLocaleString('en-IN') %>) and move into this
+      <%= ad.viewedVehicle.year %> <%= ad.viewedVehicle.make %> <%= ad.viewedVehicle.model %>.
+      We'll extend your EMI to <%= ad.newTenureMonths %> months (+<%= ad.extensionMonths %>) and finance the
+      remaining ₹<%= ad.extraPrincipal.toLocaleString('en-IN') %> at your current rate.
+    </p>
+    <div class="ad-numbers">
+      <div><span>Current EMI</span><b>₹<%= ad.currentMonthlyEmi.toLocaleString('en-IN') %>/mo</b></div>
+      <div><span>New EMI</span><b>₹<%= ad.newMonthlyEmi.toLocaleString('en-IN') %>/mo</b></div>
+      <div><span>Change</span><b><%= ad.emiIncrease >= 0 ? '+' : '' %>₹<%= ad.emiIncrease.toLocaleString('en-IN') %>/mo</b></div>
+    </div>
+    <% if (typeof tradeUpSent !== 'undefined' && tradeUpSent) { %>
+      <div class="form-actions">
+        <span class="badge badge-emi">Interest sent to our team</span>
+      </div>
+    <% } else { %>
+      <form action="/trade-up/interested" method="POST" class="form-actions">
+        <input type="hidden" name="owned_purchase_id" value="<%= ad.ownedPurchaseId %>" />
+        <input type="hidden" name="viewed_vehicle_id" value="<%= ad.viewedVehicle.id %>" />
+        <button type="submit" class="btn btn-primary">I'm interested</button>
+      </form>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="glass ad-card generic">
+    <div class="ad-eyebrow">
+      <div class="eyebrow">Sponsored For You</div>
+      <span class="ad-badge">Financing</span>
+    </div>
+    <h4>Finance this vehicle from ₹<%= ad.teaserEmi.toLocaleString('en-IN') %>/mo</h4>
+    <p>
+      Based on <%= ad.teaserDownPct %>% down over <%= ad.teaserTenureMonths %> months.
+      <% if (!ad.loggedIn) { %> <a href="/login">Log in</a> to see offers personalized to what you already own.<% } %>
+    </p>
+    <% if (ad.similar && ad.similar.length) { %>
+      <div class="similar-row">
+        <% ad.similar.forEach(function(v){ %>
+          <a href="/vehicles/<%= v.id %>">
+            <div class="similar-thumb"><div class="fill" data-fill-id="<%= v.id %>" data-fill-hex="<%= v.color_seed %>"></div></div>
+            <div class="g-title"><%= v.year %> <%= v.make %> <%= v.model %></div>
+          </a>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+<% } %>

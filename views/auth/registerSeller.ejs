@@ -1,0 +1,50 @@
+<%- include('../partials/head', { title: 'Sell on AutoTrade' }) %>
+
+<main class="wrap section" style="max-width:640px">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Seller account</div>
+    <h1>List your inventory</h1>
+    <p>New dealer accounts are reviewed by our team before you can publish listings.</p>
+  </header>
+
+  <div class="glass form-panel">
+    <form action="/register/seller" method="POST">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required autofocus />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="6" required />
+        </div>
+        <div class="field">
+          <label for="dealerName">Dealer / business name</label>
+          <input type="text" id="dealerName" name="dealerName" required />
+        </div>
+        <div class="field full">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" placeholder="e.g. Pune, MH" />
+        </div>
+        <div class="field full">
+          <label for="bio">About your dealership</label>
+          <textarea id="bio" name="bio" placeholder="What do you sell, how long have you been in business?"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Apply as a seller</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

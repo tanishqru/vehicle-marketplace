@@ -1,0 +1,52 @@
+<%- include('partials/head', { title: 'Browse' }) %>
+
+<div class="wrap">
+  <%- include('partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Browse</div>
+    <h1>Find your next ride.</h1>
+  </header>
+
+  <form action="/browse" method="GET" class="glass form-panel" style="margin-bottom:var(--sp-6)">
+    <div class="form-grid">
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">Any</option>
+          <option value="car" <%= filters.category === 'car' ? 'selected' : '' %>>Car</option>
+          <option value="bike" <%= filters.category === 'bike' ? 'selected' : '' %>>Bike</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="make">Make</label>
+        <input type="text" id="make" name="make" placeholder="e.g. Honda" value="<%= filters.make || '' %>" />
+      </div>
+      <div class="field">
+        <label for="minPrice">Min price (₹)</label>
+        <input type="number" id="minPrice" name="minPrice" min="0" value="<%= filters.minPrice || '' %>" />
+      </div>
+      <div class="field">
+        <label for="maxPrice">Max price (₹)</label>
+        <input type="number" id="maxPrice" name="maxPrice" min="0" value="<%= filters.maxPrice || '' %>" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Filter</button>
+      <a href="/browse" class="btn">Reset</a>
+    </div>
+  </form>
+</div>
+
+<main class="wrap">
+  <% if (vehicles.length) { %>
+    <div class="item-grid">
+      <% vehicles.forEach(function(vehicle){ %>
+        <%- include('partials/vehicleCard', { vehicle }) %>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="glass empty-state"><p>No vehicles match those filters.</p></div>
+  <% } %>
+</main>
+
+<%- include('partials/foot') %>

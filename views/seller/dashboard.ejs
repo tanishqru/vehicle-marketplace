@@ -1,0 +1,52 @@
+<%- include('../partials/head', { title: 'Seller Dashboard' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow"><%= currentUser.name %></div>
+    <h1>Your listings</h1>
+  </header>
+
+  <div class="form-actions" style="margin-bottom:var(--sp-5)">
+    <a href="/seller/listings/new" class="btn btn-primary">+ New listing</a>
+    <a href="/seller/inquiries" class="btn">Inquiries</a>
+    <a href="/seller/profile" class="btn">Dealer profile</a>
+  </div>
+
+  <% if (vehicles.length) { %>
+    <div class="glass table-wrap">
+      <table>
+        <thead>
+          <tr><th>Vehicle</th><th>Price</th><th>Status</th><th>Listed</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% vehicles.forEach(function(v){ %>
+            <tr>
+              <td><a href="/vehicles/<%= v.id %>" style="text-decoration:none; color:var(--accent); font-weight:600"><%= v.year %> <%= v.make %> <%= v.model %></a></td>
+              <td>₹<%= v.price.toLocaleString('en-IN') %></td>
+              <td><span class="badge badge-<%= v.status %>"><%= v.status %></span></td>
+              <td><%= new Date(v.created_at).toLocaleDateString('en-IN') %></td>
+              <td>
+                <div style="display:flex; gap:.4rem">
+                  <a href="/seller/listings/<%= v.id %>/edit" class="btn btn-sm">Edit</a>
+                  <% if (v.status === 'active') { %>
+                    <form action="/seller/listings/<%= v.id %>/mark-sold" method="POST">
+                      <button type="submit" class="btn btn-sm">Mark sold</button>
+                    </form>
+                    <form action="/seller/listings/<%= v.id %>/delete" method="POST" onsubmit="return confirm('Remove this listing?');">
+                      <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="glass empty-state"><p>You haven't listed anything yet.</p></div>
+  <% } %>
+</main>
+
+<%- include('../partials/foot') %>

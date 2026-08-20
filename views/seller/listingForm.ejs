@@ -1,0 +1,80 @@
+<%- include('../partials/head', { title: vehicle ? 'Edit listing' : 'New listing' }) %>
+
+<main class="wrap section" style="max-width:760px">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Seller</div>
+    <h1><%= vehicle ? 'Edit listing' : 'New listing' %></h1>
+  </header>
+
+  <div class="glass form-panel">
+    <form action="<%= formAction %>" method="POST">
+      <div class="form-grid">
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="car" <%= vehicle && vehicle.category === 'car' ? 'selected' : '' %>>Car</option>
+            <option value="bike" <%= vehicle && vehicle.category === 'bike' ? 'selected' : '' %>>Bike</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="year">Year</label>
+          <input type="number" id="year" name="year" min="1980" max="2030" required value="<%= vehicle ? vehicle.year : '' %>" />
+        </div>
+        <div class="field">
+          <label for="make">Make</label>
+          <input type="text" id="make" name="make" required value="<%= vehicle ? vehicle.make : '' %>" />
+        </div>
+        <div class="field">
+          <label for="model">Model</label>
+          <input type="text" id="model" name="model" required value="<%= vehicle ? vehicle.model : '' %>" />
+        </div>
+        <div class="field">
+          <label for="kmDriven">Km driven</label>
+          <input type="number" id="kmDriven" name="kmDriven" min="0" required value="<%= vehicle ? vehicle.km_driven : '' %>" />
+        </div>
+        <div class="field">
+          <label for="price">Price (₹)</label>
+          <input type="number" id="price" name="price" min="0" required value="<%= vehicle ? vehicle.price : '' %>" />
+        </div>
+        <div class="field">
+          <label for="fuelType">Fuel type</label>
+          <select id="fuelType" name="fuelType" required>
+            <% ['petrol','diesel','electric','cng','hybrid'].forEach(function(f){ %>
+              <option value="<%= f %>" <%= vehicle && vehicle.fuel_type === f ? 'selected' : '' %>><%= f %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="transmission">Transmission</label>
+          <select id="transmission" name="transmission" required>
+            <option value="manual" <%= vehicle && vehicle.transmission === 'manual' ? 'selected' : '' %>>Manual</option>
+            <option value="automatic" <%= vehicle && vehicle.transmission === 'automatic' ? 'selected' : '' %>>Automatic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="condition">Condition</label>
+          <select id="condition" name="condition" required>
+            <% ['excellent','good','fair'].forEach(function(c){ %>
+              <option value="<%= c %>" <%= vehicle && vehicle.condition === c ? 'selected' : '' %>><%= c %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" required value="<%= vehicle ? vehicle.location : '' %>" />
+        </div>
+        <div class="field full">
+          <label for="description">Description</label>
+          <textarea id="description" name="description"><%= vehicle ? vehicle.description : '' %></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= vehicle ? 'Save changes' : 'Publish listing' %></button>
+        <a href="/seller/dashboard" class="btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

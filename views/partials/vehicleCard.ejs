@@ -1,0 +1,14 @@
+<a class="g-item" href="/vehicles/<%= vehicle.id %>">
+  <div class="thumb">
+    <div class="fill" data-fill-id="<%= vehicle.id %>" data-fill-hex="<%= vehicle.color_seed %>"></div>
+    <% if (vehicle.status !== 'active') { %>
+      <span class="badge badge-<%= vehicle.status %> status-badge"><%= vehicle.status %></span>
+    <% } %>
+  </div>
+  <div class="g-body">
+    <div class="g-title"><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></div>
+    <div class="g-sub"><%= vehicle.category %> · <%= vehicle.fuel_type %></div>
+    <div class="g-price">₹<%= vehicle.price.toLocaleString('en-IN') %></div>
+    <div class="g-meta"><%= vehicle.km_driven.toLocaleString('en-IN') %> km · <%= vehicle.location %></div>
+  </div>
+</a>

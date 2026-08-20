@@ -1,0 +1,29 @@
+<%- include('partials/head', { title: 'Home' }) %>
+
+<div class="wrap">
+  <%- include('partials/flash') %>
+  <header class="page-head">
+    <div class="eyebrow">Cars &amp; Bikes · Pre-owned</div>
+    <h1>Buy and sell used vehicles, without the hassle.</h1>
+    <p>Vetted dealers list their inventory, buyers browse and finance on the spot, and — if you're already paying off a vehicle here — we'll surface a trade-up offer the moment you look at something better.</p>
+  </header>
+  <div class="form-actions">
+    <a href="/browse" class="btn btn-primary">Browse listings</a>
+    <a href="/register/seller" class="btn">Become a seller</a>
+  </div>
+</div>
+
+<main class="wrap section">
+  <div class="eyebrow" style="margin-bottom:var(--sp-4)">Recently Listed</div>
+  <% if (vehicles.length) { %>
+    <div class="item-grid">
+      <% vehicles.forEach(function(vehicle){ %>
+        <%- include('partials/vehicleCard', { vehicle }) %>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="glass empty-state"><p>No listings yet — check back soon.</p></div>
+  <% } %>
+</main>
+
+<%- include('partials/foot') %>

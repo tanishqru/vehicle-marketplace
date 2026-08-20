@@ -1,0 +1,14 @@
+<%- include('../partials/head', { title: 'Error' }) %>
+
+<main class="wrap section" style="max-width:520px; text-align:center">
+  <div class="glass form-panel">
+    <div class="eyebrow" style="justify-content:center">Error</div>
+    <h1 style="margin-top:.6rem">Something went wrong</h1>
+    <p style="margin-top:var(--sp-3); color:var(--ink-soft)"><%= error && error.message ? error.message : 'Please try again.' %></p>
+    <div class="form-actions" style="justify-content:center; margin-top:var(--sp-4)">
+      <a href="/" class="btn btn-primary">Go home</a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>

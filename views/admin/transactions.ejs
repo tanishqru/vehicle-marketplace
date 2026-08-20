@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: 'Transactions' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Admin</div>
+    <h1>Transactions</h1>
+  </header>
+
+  <div class="glass table-wrap">
+    <table>
+      <thead><tr><th>Vehicle</th><th>Buyer</th><th>Type</th><th>Price</th><th>EMI</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        <% purchases.forEach(function(p){ %>
+          <tr>
+            <td><%= p.year %> <%= p.make %> <%= p.model %></td>
+            <td><%= p.buyer_name %></td>
+            <td><%= p.purchase_type %></td>
+            <td>₹<%= p.price_at_purchase.toLocaleString('en-IN') %></td>
+            <td><% if (p.purchase_type === 'emi') { %>₹<%= p.monthly_emi.toLocaleString('en-IN') %>/mo · <%= p.remaining_months %>/<%= p.tenure_months %>mo left<% } else { %>—<% } %></td>
+            <td><span class="badge badge-<%= p.status === 'active' ? 'emi' : 'active' %>"><%= p.status %></span></td>
+            <td><%= new Date(p.created_at).toLocaleDateString('en-IN') %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/foot') %>
