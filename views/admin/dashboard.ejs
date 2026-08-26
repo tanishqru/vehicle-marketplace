@@ -26,6 +26,17 @@
     <a href="/admin/transactions" class="btn">Transactions</a>
     <a href="/admin/upgrade-leads" class="btn">Trade-up leads</a>
   </div>
+
+  <div class="glass form-panel" style="margin-top:var(--sp-6)">
+    <div class="eyebrow">Simulation</div>
+    <p style="margin-top:.4rem; font-size:.85rem; color:var(--ink-soft)">
+      Advance simulated time by one month across every active EMI purchase — remaining tenure
+      decrements by one, and any purchase that reaches zero months is marked completed.
+    </p>
+    <form action="/admin/simulate/advance-month" method="POST" class="form-actions" style="margin-top:var(--sp-4)">
+      <button type="submit" class="btn btn-primary">Advance one month</button>
+    </form>
+  </div>
 </main>
 
 <%- include('../partials/foot') %>

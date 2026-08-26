@@ -90,4 +90,30 @@ async function countAll() {
   return snap.data().count;
 }
 
-module.exports = { create, findById, findActiveEmiByBuyer, findByBuyer, listAll, countActiveEmi, countAll };
+// Admin time-simulation action: advances every active EMI purchase by one
+// month. No global "current month" state is kept — each purchase's own
+// remaining_months is its complete state, and completing a purchase (status
+// -> 'completed') naturally excludes it from findActiveEmiByBuyer()'s query
+// on every subsequent call, so nothing can be double-decremented.
+async function advanceSimulatedMonth() {
+  const snap = await purchasesRef.where('status', '==', 'active').where('purchase_type', '==', 'emi').get();
+  if (snap.empty) return { advanced: 0, completed: 0 };
+
+  const batch = db.batch();
+  let completed = 0;
+  snap.docs.forEach((doc) => {
+    const remaining = doc.data().remaining_months - 1;
+    const fields = { remaining_months: remaining };
+    if (remaining <= 0) {
+      fields.status = 'completed';
+      completed += 1;
+    }
+    batch.update(doc.ref, fields);
+  });
+  await batch.commit();
+  return { advanced: snap.docs.length, completed };
+}
+
+module.exports = {
+  create, findById, findActiveEmiByBuyer, findByBuyer, listAll, countActiveEmi, countAll, advanceSimulatedMonth,
+};

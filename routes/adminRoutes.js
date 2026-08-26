@@ -54,4 +54,15 @@ router.get('/admin/upgrade-leads', ...adminOnly, asyncHandler(async (req, res) =
   res.render('admin/upgradeLeads', { title: 'Trade-up leads', leads: await upgradeLeadModel.listAll() });
 }));
 
+router.post('/admin/simulate/advance-month', ...adminOnly, asyncHandler(async (req, res) => {
+  const { advanced, completed } = await purchaseModel.advanceSimulatedMonth();
+  req.session.flash = {
+    type: 'success',
+    message: advanced === 0
+      ? 'No active EMI purchases to advance.'
+      : `Advanced ${advanced} active EMI purchase${advanced === 1 ? '' : 's'} by one month${completed ? ` (${completed} completed)` : ''}.`,
+  };
+  res.redirect('/admin/dashboard');
+}));
+
 module.exports = router;

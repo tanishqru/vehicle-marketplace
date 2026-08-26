@@ -4,6 +4,11 @@
     <% if (vehicle.status !== 'active') { %>
       <span class="badge badge-<%= vehicle.status %> status-badge"><%= vehicle.status %></span>
     <% } %>
+    <% if (typeof compareMode !== 'undefined' && compareMode) { %>
+      <label class="compare-check" title="Add to comparison">
+        <input type="checkbox" class="compare-check-input" data-vehicle-id="<%= vehicle.id %>" />
+      </label>
+    <% } %>
   </div>
   <div class="g-body">
     <div class="g-title"><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></div>

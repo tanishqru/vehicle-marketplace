@@ -1,0 +1,62 @@
+<%- include('partials/head', { title: 'Compare vehicles' }) %>
+
+<main class="wrap section">
+  <%- include('partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Compare</div>
+    <h1>Side by side</h1>
+  </header>
+
+  <div class="glass table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <% rows.forEach(function(row){ %>
+            <th style="min-width:200px">
+              <% if (row.unavailable) { %>
+                <div style="color:var(--ink-faint); font-weight:400; text-transform:none; letter-spacing:0; font-size:.85rem;">No longer available</div>
+              <% } else { %>
+                <div class="compare-thumb">
+                  <div class="fill" data-fill-id="<%= row.vehicle.id %>" data-fill-hex="<%= row.vehicle.color_seed %>"></div>
+                </div>
+                <div style="font-weight:700; text-transform:none; letter-spacing:0; font-size:.9rem; margin-bottom:.3rem;">
+                  <%= row.vehicle.year %> <%= row.vehicle.make %> <%= row.vehicle.model %>
+                </div>
+                <div style="color:var(--accent); font-weight:800; text-transform:none; letter-spacing:0; font-size:.95rem; margin-bottom:.4rem;">
+                  ₹<%= row.vehicle.price.toLocaleString('en-IN') %>
+                </div>
+                <a href="/vehicles/<%= row.vehicle.id %>" class="btn btn-sm">View listing</a>
+              <% } %>
+            </th>
+          <% }); %>
+        </tr>
+      </thead>
+      <tbody>
+        <% [
+          ['Category', v => v.category],
+          ['Km driven', v => v.km_driven.toLocaleString('en-IN') + ' km'],
+          ['Fuel', v => v.fuel_type],
+          ['Transmission', v => v.transmission],
+          ['Condition', v => v.condition],
+          ['Location', v => v.location],
+          ['Seller', v => v.dealer_name || v.seller_name],
+          ['Listed', v => new Date(v.created_at).toLocaleDateString('en-IN')],
+        ].forEach(function(spec){ %>
+          <tr>
+            <td style="font-weight:700; color:var(--ink-soft)"><%= spec[0] %></td>
+            <% rows.forEach(function(row){ %>
+              <td><%= row.unavailable ? '—' : spec[1](row.vehicle) %></td>
+            <% }); %>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form-actions" style="margin-top:var(--sp-5)">
+    <a href="/browse" class="btn">Back to browse</a>
+  </div>
+</main>
+
+<%- include('partials/foot') %>

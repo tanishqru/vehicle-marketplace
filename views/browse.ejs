@@ -41,7 +41,7 @@
   <% if (vehicles.length) { %>
     <div class="item-grid">
       <% vehicles.forEach(function(vehicle){ %>
-        <%- include('partials/vehicleCard', { vehicle }) %>
+        <%- include('partials/vehicleCard', { vehicle, compareMode: true }) %>
       <% }); %>
     </div>
   <% } else { %>
@@ -49,4 +49,13 @@
   <% } %>
 </main>
 
+<div class="compare-bar glass" id="compareBar" hidden>
+  <span id="compareCount">0 selected</span>
+  <div class="compare-bar-actions">
+    <button type="button" class="btn btn-sm" id="compareClear">Clear</button>
+    <a class="btn btn-sm btn-primary" id="compareGo" href="#">Compare</a>
+  </div>
+</div>
+
+<script src="/js/compareSelect.js"></script>
 <%- include('partials/foot') %>

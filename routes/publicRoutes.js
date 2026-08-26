@@ -4,6 +4,7 @@ const adEngine = require('../services/adEngine');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
+const MAX_COMPARE = 4;
 
 router.get('/', asyncHandler(async (req, res) => {
   const vehicles = (await vehicleModel.listActive()).slice(0, 8);
@@ -38,6 +39,24 @@ router.get('/vehicles/:id', asyncHandler(async (req, res) => {
     ad,
     tradeUpSent,
   });
+}));
+
+router.get('/compare', asyncHandler(async (req, res) => {
+  const ids = (req.query.ids || '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, MAX_COMPARE);
+  if (ids.length === 0) {
+    req.session.flash = { type: 'error', message: 'Select at least one vehicle to compare.' };
+    return res.redirect('/browse');
+  }
+
+  // Server-side cap is authoritative — ids comes straight from the query
+  // string, which the client-side checkbox cap doesn't actually enforce.
+  const vehicles = await Promise.all(ids.map((id) => vehicleModel.findById(id)));
+  const rows = ids.map((id, i) => {
+    const vehicle = vehicles[i];
+    return vehicle && vehicle.status === 'active' ? { id, unavailable: false, vehicle } : { id, unavailable: true };
+  });
+
+  res.render('compare', { title: 'Compare vehicles', rows });
 }));
 
 module.exports = router;
