@@ -1,6 +1,7 @@
 const express = require('express');
 const vehicleModel = require('../models/vehicleModel');
 const adEngine = require('../services/adEngine');
+const favoriteModel = require('../models/favoriteModel');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -33,11 +34,15 @@ router.get('/vehicles/:id', asyncHandler(async (req, res) => {
 
   const ad = await adEngine.buildAdForVehicleView(vehicle, req.user);
   const tradeUpSent = req.query.sent === '1';
+  const isFavorited = req.user && req.user.role === 'buyer'
+    ? Boolean(await favoriteModel.findOne(req.user.id, vehicle.id))
+    : false;
   res.render('vehicleDetail', {
     title: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
     vehicle,
     ad,
     tradeUpSent,
+    isFavorited,
   });
 }));
 

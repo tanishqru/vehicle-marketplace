@@ -29,6 +29,24 @@
       </form>
     <% } %>
   </div>
+<% } else if (ad.type === 'price-drop') { %>
+  <div class="glass ad-card">
+    <div class="ad-eyebrow">
+      <div class="eyebrow">Sponsored For You</div>
+      <span class="ad-badge">Price Drop</span>
+    </div>
+    <h4>Price dropped on this <%= ad.viewedVehicle.year %> <%= ad.viewedVehicle.make %> <%= ad.viewedVehicle.model %></h4>
+    <p>
+      You saved this at ₹<%= ad.priceAtFavorite.toLocaleString('en-IN') %>. It's now
+      ₹<%= ad.currentPrice.toLocaleString('en-IN') %> — a ₹<%= ad.priceDrop.toLocaleString('en-IN') %>
+      (<%= ad.priceDropPct %>%) drop since you saved it.
+    </p>
+    <div class="ad-numbers">
+      <div><span>You saved it at</span><b>₹<%= ad.priceAtFavorite.toLocaleString('en-IN') %></b></div>
+      <div><span>Now</span><b>₹<%= ad.currentPrice.toLocaleString('en-IN') %></b></div>
+      <div><span>You save</span><b>₹<%= ad.priceDrop.toLocaleString('en-IN') %></b></div>
+    </div>
+  </div>
 <% } else { %>
   <div class="glass ad-card generic">
     <div class="ad-eyebrow">

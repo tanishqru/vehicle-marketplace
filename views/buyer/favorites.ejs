@@ -1,0 +1,58 @@
+<%- include('../partials/head', { title: 'Saved' }) %>
+
+<main class="wrap section">
+  <%- include('../partials/flash') %>
+  <header class="page-head compact">
+    <div class="eyebrow">Saved</div>
+    <h1>Vehicles you're watching</h1>
+  </header>
+
+  <% if (rows.length) { %>
+    <div class="item-grid">
+      <% rows.forEach(function(row){ %>
+        <div class="glass" style="padding:var(--sp-4)">
+          <% if (row.unavailable) { %>
+            <div class="thumb" style="aspect-ratio:16/10; border-radius:var(--r-sm); overflow:hidden; position:relative; margin-bottom:var(--sp-3); background:var(--glass-fill-strong); display:flex; align-items:center; justify-content:center;">
+              <span style="font-size:.78rem; color:var(--ink-faint)">No longer available</span>
+            </div>
+            <div class="g-sub">Saved at ₹<%= row.favorite.price_at_favorite.toLocaleString('en-IN') %></div>
+          <% } else { %>
+            <div class="thumb" style="aspect-ratio:16/10; border-radius:var(--r-sm); overflow:hidden; position:relative; margin-bottom:var(--sp-3)">
+              <div class="fill" data-fill-id="<%= row.vehicle.id %>" data-fill-hex="<%= row.vehicle.color_seed %>"></div>
+            </div>
+            <div class="g-title"><%= row.vehicle.year %> <%= row.vehicle.make %> <%= row.vehicle.model %></div>
+            <div class="g-sub"><%= row.vehicle.category %></div>
+            <div style="margin-top:.6rem">
+              <% if (row.vehicle.price < row.favorite.price_at_favorite) { %>
+                <span class="badge badge-active">Price dropped</span>
+                <p style="margin-top:.6rem; font-size:.82rem; color:var(--ink-soft)">
+                  Saved at ₹<%= row.favorite.price_at_favorite.toLocaleString('en-IN') %> ·
+                  now ₹<%= row.vehicle.price.toLocaleString('en-IN') %>
+                </p>
+              <% } else { %>
+                <p style="font-size:.82rem; color:var(--ink-soft)">Saved at ₹<%= row.favorite.price_at_favorite.toLocaleString('en-IN') %></p>
+              <% } %>
+            </div>
+          <% } %>
+          <div class="form-actions">
+            <% if (!row.unavailable) { %>
+              <a href="/vehicles/<%= row.vehicle.id %>" class="btn btn-sm">View listing</a>
+            <% } %>
+            <form action="/saved/<%= row.favorite.vehicle_id %>/remove" method="POST">
+              <button type="submit" class="btn btn-sm">Unfavorite</button>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="glass empty-state">
+      <p>You haven't saved anything yet.</p>
+      <div class="form-actions" style="justify-content:center; margin-top:var(--sp-4)">
+        <a href="/browse" class="btn btn-primary">Browse listings</a>
+      </div>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/foot') %>

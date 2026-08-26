@@ -5,6 +5,7 @@ const vehicleModel = require('../models/vehicleModel');
 const inquiryModel = require('../models/inquiryModel');
 const purchaseModel = require('../models/purchaseModel');
 const upgradeLeadModel = require('../models/upgradeLeadModel');
+const favoriteModel = require('../models/favoriteModel');
 const emiService = require('../services/emiService');
 const adEngine = require('../services/adEngine');
 const asyncHandler = require('../utils/asyncHandler');
@@ -69,6 +70,39 @@ router.post('/vehicles/:id/purchase', ...buyerOnly, asyncHandler(async (req, res
 router.get('/garage', ...buyerOnly, asyncHandler(async (req, res) => {
   const purchases = await purchaseModel.findByBuyer(req.user.id);
   res.render('buyer/garage', { title: 'My Garage', purchases });
+}));
+
+router.post('/vehicles/:id/favorite', ...buyerOnly, asyncHandler(async (req, res) => {
+  const vehicle = await vehicleModel.findById(req.params.id);
+  if (!vehicle) return res.status(404).render('errors/404', { title: 'Not found' });
+
+  const existing = await favoriteModel.findOne(req.user.id, vehicle.id);
+  if (existing) {
+    await favoriteModel.remove(req.user.id, vehicle.id);
+    req.session.flash = { type: 'success', message: 'Removed from your saved list.' };
+  } else {
+    await favoriteModel.add(req.user.id, vehicle.id, vehicle.price);
+    req.session.flash = { type: 'success', message: 'Saved — we\'ll flag it here if the price drops.' };
+  }
+  res.redirect(`/vehicles/${vehicle.id}`);
+}));
+
+router.get('/saved', ...buyerOnly, asyncHandler(async (req, res) => {
+  const favorites = await favoriteModel.findByBuyer(req.user.id);
+  const vehicles = await Promise.all(favorites.map((f) => vehicleModel.findById(f.vehicle_id)));
+  const rows = favorites.map((favorite, i) => {
+    const vehicle = vehicles[i];
+    return vehicle && vehicle.status === 'active'
+      ? { favorite, unavailable: false, vehicle }
+      : { favorite, unavailable: true };
+  });
+  res.render('buyer/favorites', { title: 'Saved', rows });
+}));
+
+router.post('/saved/:vehicleId/remove', ...buyerOnly, asyncHandler(async (req, res) => {
+  await favoriteModel.remove(req.user.id, req.params.vehicleId);
+  req.session.flash = { type: 'success', message: 'Removed from your saved list.' };
+  res.redirect('/saved');
 }));
 
 router.post('/trade-up/interested', ...buyerOnly, asyncHandler(async (req, res) => {
